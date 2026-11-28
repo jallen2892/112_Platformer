@@ -281,8 +281,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58d3b1b894dc9464c8570a4c965bf25c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 10
+  speed: 0.5
   jumpHeight: 10
+  rb: {fileID: 0}
 --- !u!114 &527877699
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -429,10 +430,11 @@ Transform:
   m_GameObject: {fileID: 527877697}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.8, y: 19.09, z: -9.73714}
+  m_LocalPosition: {x: -4.8, y: 22.07, z: -9.73714}
   m_LocalScale: {x: 5, y: 10, z: 5}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1445893186}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &527877705
@@ -555,7 +557,7 @@ Transform:
   m_GameObject: {fileID: 577642312}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.8, y: 11.8, z: 65.9}
+  m_LocalPosition: {x: -4.8, y: 15.06, z: 65.9}
   m_LocalScale: {x: 19.923893, y: 6.1369996, z: 19.959267}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -596,7 +598,7 @@ BoxCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
@@ -874,11 +876,11 @@ Transform:
   m_GameObject: {fileID: 1445893183}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 527877704}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1445893187
 MonoBehaviour:
@@ -971,7 +973,6 @@ MonoBehaviour:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1445893186}
   - {fileID: 360724067}
   - {fileID: 527877704}
   - {fileID: 686609462}
