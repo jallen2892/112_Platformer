@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -10,57 +11,55 @@ public class Movement : MonoBehaviour
     public float speed = 0.5f;
     public float jumpHeight = 1.0f;
 
-    public bool isJumping;
-
     public Rigidbody rb;
-
-
-
+    private CharacterController characterController;
 
     Vector2 moveDirection;//https://discussions.unity.com/t/wasd-with-inputsystem/943982/5 
-
-    public event Action OnJumpButtonPressed;
+    Vector3 linearVelocity = Vector3.zero;
+    bool wantJump = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-  
+        characterController = GetComponent<CharacterController>();
     }
 
     // Update is called once per frame
     void Update()
     {
         Move();
-        Jump();
+
     }
 
     void Move()//https://discussions.unity.com/t/wasd-with-inputsystem/943982/5 changed multiplication to speed and variable names to be in line with my naming conventions
     {
+        linearVelocity += Physics.gravity * Time.deltaTime;
+        if (wantJump)
+        {
+            linearVelocity.y = 10;
+            wantJump = false;
+        }
+
         var moveVector2 = moveDirection * speed;
-        transform.Translate(moveVector2.x, 0, moveVector2.y);
+        Vector3 targetSpeed = new Vector3(moveVector2.x, 0.0f, moveVector2.y) * speed;
+
+
+        linearVelocity.x = targetSpeed.x;
+        linearVelocity.z = targetSpeed.z;
+        characterController.Move(linearVelocity * Time.deltaTime);
+        
     }
 
     void OnMove(InputValue movementValue)
     {
         moveDirection = movementValue.Get<Vector2>();
     }
-
-    void Jump()
+    void OnJump()
     {
-  
-    }
-    void OnJump(InputValue jumpValue)
-    {
-        if (jumpValue.isPressed)
-        {
-
-        }
+         wantJump = true;
     }
 
-    void Jumping()
-    {
-        isJumping = true;
-    }
-       
+
+
 }
