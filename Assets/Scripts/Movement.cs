@@ -6,6 +6,8 @@ using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using static UnityEngine.Rendering.DebugUI;
 
+
+
 public class Movement : MonoBehaviour
 {
     public float speed = 0.5f;
@@ -17,6 +19,7 @@ public class Movement : MonoBehaviour
     Vector2 moveDirection;//https://discussions.unity.com/t/wasd-with-inputsystem/943982/5 
     Vector3 linearVelocity = Vector3.zero;
     bool wantJump = false;
+    bool canJump = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -29,7 +32,7 @@ public class Movement : MonoBehaviour
     void Update()
     {
         Move();
-
+       
     }
 
     void Move()//https://discussions.unity.com/t/wasd-with-inputsystem/943982/5 changed multiplication to speed and variable names to be in line with my naming conventions
@@ -59,7 +62,5 @@ public class Movement : MonoBehaviour
     {
          wantJump = true;
     }
-
-
 
 }
