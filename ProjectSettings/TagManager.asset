@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - OutOfWorld
+  - Ball
   layers:
   - Default
   - TransparentFX

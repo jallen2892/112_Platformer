@@ -4,6 +4,8 @@ using UnityEngine;
 
 using UnityEngine.SceneManagement;
 using UnityEditor.SceneManagement;
+using System.Runtime.CompilerServices;
+using System.Collections;
 
 public class Health : MonoBehaviour
 {
@@ -11,7 +13,7 @@ public class Health : MonoBehaviour
     public float health = 100f;
     public int maxHealth = 100;
 
-
+    private bool triggered = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,5 +35,31 @@ public class Health : MonoBehaviour
             health = maxHealth;
             Debug.Log("Cheater");
         }
+    }
+
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Ball") && triggered == false)
+        {
+            triggered = true;
+
+            other.gameObject.tag.Equals("");
+
+            other.gameObject.SetActive(false);
+
+            health = health - 30.0f;
+            Debug.Log(health);
+
+            StartCoroutine(OneSec());
+            triggered = false;
+        }
+        
+    } 
+
+    IEnumerator OneSec()
+    {
+        yield return new WaitForSeconds(1);
+        Debug.Log("Waited");
     }
 }

@@ -20,4 +20,5 @@ public class Random_Balls : MonoBehaviour
         Vector3 direction = new Vector3(10, 0, 0);
         rb.AddForce(direction * speed);
     }
+
 }

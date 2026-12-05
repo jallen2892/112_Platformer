@@ -19,7 +19,8 @@ public class Movement : MonoBehaviour
     Vector2 moveDirection;//https://discussions.unity.com/t/wasd-with-inputsystem/943982/5 
     Vector3 linearVelocity = Vector3.zero;
     bool wantJump = false;
-    bool canJump = false;
+
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -62,5 +63,7 @@ public class Movement : MonoBehaviour
     {
          wantJump = true;
     }
+
+
 
 }

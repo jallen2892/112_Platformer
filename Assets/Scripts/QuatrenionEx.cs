@@ -29,6 +29,6 @@ public class QuatrenionEx : MonoBehaviour
         Yaw += input.x;
         Pitch += input.y;
 
-        Debug.Log($"Yaw: {Yaw}, Pitch:{Pitch}");
+       // Debug.Log($"Yaw: {Yaw}, Pitch:{Pitch}");
     }
 }
