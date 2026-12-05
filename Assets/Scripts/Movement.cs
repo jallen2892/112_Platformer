@@ -10,10 +10,10 @@ using static UnityEngine.Rendering.DebugUI;
 
 public class Movement : MonoBehaviour
 {
-    public float speed = 0.5f;
+    public float speed = 10.0f;
     public float jumpHeight = 1.0f;
 
-    public Rigidbody rb;
+    private Rigidbody rb;
     private CharacterController characterController;
 
     Vector2 moveDirection;//https://discussions.unity.com/t/wasd-with-inputsystem/943982/5 
