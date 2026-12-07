@@ -1,7 +1,4 @@
 using UnityEngine;
-
-
-
 using UnityEngine.SceneManagement;
 using UnityEditor.SceneManagement;
 using System.Runtime.CompilerServices;
@@ -14,6 +11,10 @@ public class Health : MonoBehaviour
     public int maxHealth = 100;
 
     private bool triggered = false;
+
+    
+
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -49,6 +50,7 @@ public class Health : MonoBehaviour
             other.gameObject.SetActive(false);
 
             health = health - 30.0f;
+
             Debug.Log(health);
 
             StartCoroutine(OneSec());
