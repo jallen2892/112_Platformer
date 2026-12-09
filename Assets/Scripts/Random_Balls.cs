@@ -13,8 +13,7 @@ public class Random_Balls : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        speed = Random.Range(1, 10);
-        cannon.Play();
+        StartCoroutine(RandomDelay());
 
     }
 
@@ -24,5 +23,19 @@ public class Random_Balls : MonoBehaviour
         Vector3 direction = new Vector3(10, 0, 0);
         rb.AddForce(direction * speed);
     }
+
+    IEnumerator RandomDelay()
+    {
+        yield return new WaitForSeconds(Random.Range(1f,5f));
+        Shoot();
+    }
+
+    void Shoot()
+    {
+        speed = Random.Range(1, 10);
+        cannon.Play();
+    }
+
+
 
 }

@@ -38,10 +38,10 @@ public class Movement : MonoBehaviour
 
     void Move()//https://discussions.unity.com/t/wasd-with-inputsystem/943982/5 changed multiplication to speed and variable names to be in line with my naming conventions
     {
-        linearVelocity += Physics.gravity * Time.deltaTime;
+        linearVelocity += Physics.gravity * Time.deltaTime * 10;
         if (wantJump)
         {
-            linearVelocity.y = 10;
+            linearVelocity.y = 100;
             wantJump = false;
         }
 

@@ -7,12 +7,18 @@ using System.Collections;
 public class Health : MonoBehaviour
 {
 
-    public float health = 100f;
+    private float health = 100f;
     public int maxHealth = 100;
 
     private bool triggered = false;
 
+
+    public float CurrentHealth { get { return health; } }
     
+    public void Damage(float damage)
+    {
+        health -= damage;
+    }
 
 
 
@@ -51,17 +57,23 @@ public class Health : MonoBehaviour
 
             health = health - 30.0f;
 
-            Debug.Log(health);
+            Debug.Log("This: " + gameObject.name + ", Other: " + other.name +", Health: " + health);
 
             StartCoroutine(OneSec());
-            triggered = false;
         }
-        
+
+        if (other.gameObject.CompareTag("OutOfWorld"))
+        {
+            health = 0;
+        }
+
+
     } 
 
     IEnumerator OneSec()
     {
         yield return new WaitForSeconds(1);
         Debug.Log("Waited");
+        triggered = false;
     }
 }
