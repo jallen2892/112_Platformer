@@ -1,0 +1,8 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/MainMenuStyle.uss?fileID=7433441132597879392&amp;guid=1c7110539a699dc449e6713b20148e14&amp;type=3#MainMenuStyle"/>
+    <ui:VisualElement name="Container" style="flex-grow: 1; background-color: rgb(132, 79, 188);">
+        <ui:Label text="Main Menu&#10;" class="header" style="height: 595px;"/>
+        <ui:Button text="Start" name="Start_Game_Button" class="button"/>
+        <ui:Button text="Exit" name="End_Game_Button" class="button" style="align-content: center;"/>
+    </ui:VisualElement>
+</ui:UXML>
