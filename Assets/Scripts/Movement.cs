@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -10,22 +11,23 @@ using static UnityEngine.Rendering.DebugUI;
 
 public class Movement : MonoBehaviour
 {
-    public float speed = 10.0f;
-    public float jumpHeight = 1.0f;
+    public float speed = 5.0f;
 
-    private Rigidbody rb;
     private CharacterController characterController;
 
     Vector2 moveDirection;//https://discussions.unity.com/t/wasd-with-inputsystem/943982/5 
     Vector3 linearVelocity = Vector3.zero;
     bool wantJump = false;
 
+    bool dashing = false;
+
+    float dashSpeed = 1;
+
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        rb = GetComponent<Rigidbody>();
         characterController = GetComponent<CharacterController>();
     }
 
@@ -38,14 +40,14 @@ public class Movement : MonoBehaviour
 
     void Move()//https://discussions.unity.com/t/wasd-with-inputsystem/943982/5 changed multiplication to speed and variable names to be in line with my naming conventions
     {
-        linearVelocity += Physics.gravity * Time.deltaTime * 10;
+        linearVelocity += Physics.gravity * Time.deltaTime * 2;
         if (wantJump)
         {
-            linearVelocity.y = 100;
+            linearVelocity.y = 20;
             wantJump = false;
         }
 
-        var moveVector2 = moveDirection * speed;
+        var moveVector2 = moveDirection * speed * dashSpeed;
         Vector3 targetSpeed = new Vector3(moveVector2.x, 0.0f, moveVector2.y) * speed;
 
 
@@ -64,6 +66,20 @@ public class Movement : MonoBehaviour
          wantJump = true;
     }
 
+    void OnDash()
+    {
+        dashing = true;
+        Debug.Log("Dashing was initiated");
+        dashSpeed = 3;
+        StartCoroutine(DashOneSec());
+    }
 
+    IEnumerator DashOneSec()
+    {
+        yield return new WaitForSeconds(1);
+        Debug.Log($"Waited for a second");
+        dashSpeed = 1;
+        dashing = false;
+    }
 
 }

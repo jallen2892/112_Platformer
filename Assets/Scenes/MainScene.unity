@@ -312,7 +312,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 209305093}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -371,9 +371,9 @@ Transform:
   m_GameObject: {fileID: 209305093}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.8, y: -40.4, z: -3.4}
-  m_LocalScale: {x: 319.42783, y: 6.1369996, z: 264.33255}
-  m_ConstrainProportionsScale: 1
+  m_LocalPosition: {x: -9.8, y: -43.7, z: -3.4}
+  m_LocalScale: {x: 10000, y: 10, z: 10000}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -615,7 +615,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   speed: 10
-  jumpHeight: 10
 --- !u!114 &527877699
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2000,8 +1999,8 @@ Transform:
   m_GameObject: {fileID: 1946398440}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -63.6897, y: 43.5, z: 70.34}
-  m_LocalScale: {x: 10, y: 10, z: 101.54705}
+  m_LocalPosition: {x: -66.4671, y: 43.5, z: 89.4248}
+  m_LocalScale: {x: 15.554829, y: 10, z: 136.80893}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
