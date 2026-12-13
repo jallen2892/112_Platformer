@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class HealthBar : MonoBehaviour
 {
-
+    //https://www.youtube.com/watch?v=lYZayXViTN8 This tutorial was followed to create the health bar and initialise it correctly
     public float health;
     public float max_health;
     public float width;
@@ -12,16 +12,10 @@ public class HealthBar : MonoBehaviour
     [SerializeField]
     private RectTransform healthBar;
 
-    private void Start()
-    {
-        health = 100;
-        //healthBar = GetComponent<RectTransform>();
-    }
 
     public void SetMaxHealth(float maxHealth)
     {
         max_health = maxHealth;
-        Debug.Log($"Max health has been set{max_health}");
     }
 
     public void SetHealth(float updatedhealth)

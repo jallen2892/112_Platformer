@@ -23,6 +23,8 @@ public class Movement : MonoBehaviour
 
     float dashSpeed = 1;
 
+    public bool door = false;
+
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -74,12 +76,29 @@ public class Movement : MonoBehaviour
         StartCoroutine(DashOneSec());
     }
 
+    void OnInteract()
+    {
+        door = true;
+        Debug.Log("Door = true");
+        StartCoroutine(DoorHalfSec());
+    }
+
+
+    public bool GetDoorState { get { return door; } }
+
     IEnumerator DashOneSec()
     {
         yield return new WaitForSeconds(1);
         Debug.Log($"Waited for a second");
         dashSpeed = 1;
         dashing = false;
+    }
+
+    IEnumerator DoorHalfSec()
+    {
+        yield return new WaitForSeconds(0.5f);
+        door = false;
+        Debug.Log("Door = false");
     }
 
 }

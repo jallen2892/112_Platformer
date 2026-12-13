@@ -5,9 +5,9 @@ public class Random_Balls : MonoBehaviour
 {
     private Rigidbody rb;
 
-    public int speed;
+    private int speed;
 
-    public AudioSource cannon;//This code was taken to srat understanding audio
+    public AudioSource cannon;//This code was taken to start understanding audio
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

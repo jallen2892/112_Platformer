@@ -23,6 +23,7 @@ public class Health : MonoBehaviour
     {
         ui = FindAnyObjectByType<HealthBar>();
         ui.SetMaxHealth(maxHealth);
+        ui.SetHealth(health);
         Debug.Log($"Max health has been attempted to be set{maxHealth}");
     }
 
@@ -61,9 +62,7 @@ public class Health : MonoBehaviour
 
             other.gameObject.SetActive(false);
 
-            health = health - 30.0f;
-
-            ui.SetHealth((float)health);
+            Damage(30);
 
             Debug.Log("This: " + gameObject.name + ", Other: " + other.name +", Health: " + health);
 

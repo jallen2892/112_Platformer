@@ -15,9 +15,6 @@ public class MainMenuEvents : MonoBehaviour//https://www.youtube.com/watch?v=_jt
         button = document.rootVisualElement.Q("Start_Game_Button") as Button;
 
         button.RegisterCallback<ClickEvent>(OnPlayGameClick);
-
-
-
     }
 
     private void OnPlayGameClick(ClickEvent evt)

@@ -5,10 +5,10 @@ using UnityEditor.EventSystems;
 public class Enemy_Health : MonoBehaviour
 {
 
-    public float enemy_health;
-    public float enemy_damage;
+    private float enemy_health;
+    private float enemy_damage;
 
-    public bool triggered;
+    private bool triggered;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -52,6 +52,8 @@ public class Enemy_Health : MonoBehaviour
             Debug.Log($"{health?.CurrentHealth} is the player health");
 
         }
+
+        
     }
 
     IEnumerator HalfSec()
