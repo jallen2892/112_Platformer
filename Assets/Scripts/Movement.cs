@@ -25,12 +25,21 @@ public class Movement : MonoBehaviour
 
     public bool door = false;
 
+    private StaminaBar ui;
+
+    private float stamina = 100;
+
+    private int total_stamina = 100;
+
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         characterController = GetComponent<CharacterController>();
+        ui = FindAnyObjectByType<StaminaBar>();
+        ui.SetTotalStamina(total_stamina);
+        ui.SetStamina(stamina);
     }
 
     // Update is called once per frame
@@ -40,15 +49,27 @@ public class Movement : MonoBehaviour
        
     }
 
-    void Move()//https://discussions.unity.com/t/wasd-with-inputsystem/943982/5 changed multiplication to speed and variable names to be in line with my naming conventions
+    void Move()
     {
         linearVelocity += Physics.gravity * Time.deltaTime * 2;
-        if (wantJump)
+
+        if (stamina < 100)
         {
+            stamina += 5 * Time.deltaTime;
+            ui.SetStamina(stamina);
+        }
+        
+
+        if (wantJump && stamina >=25)
+        {
+            stamina -= 25;
+           
             linearVelocity.y = 20;
             wantJump = false;
         }
 
+
+        //https://discussions.unity.com/t/wasd-with-inputsystem/943982/5 changed multiplication to speed and variable names to be in line with my naming conventions next 2 lines
         var moveVector2 = moveDirection * speed * dashSpeed;
         Vector3 targetSpeed = new Vector3(moveVector2.x, 0.0f, moveVector2.y) * speed;
 
