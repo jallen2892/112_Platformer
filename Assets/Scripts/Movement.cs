@@ -51,11 +51,11 @@ public class Movement : MonoBehaviour
 
     void Move()
     {
-        linearVelocity += Physics.gravity * Time.deltaTime * 2;
+        linearVelocity += Time.deltaTime * 2 * Physics.gravity;
 
         if (stamina < 100)
         {
-            stamina += 5 * Time.deltaTime;
+            stamina += 25 * Time.deltaTime;
             ui.SetStamina(stamina);
         }
         
@@ -92,7 +92,6 @@ public class Movement : MonoBehaviour
     void OnDash()
     {
         dashing = true;
-        Debug.Log("Dashing was initiated");
         dashSpeed = 3;
         StartCoroutine(DashOneSec());
     }
@@ -100,7 +99,6 @@ public class Movement : MonoBehaviour
     void OnInteract()
     {
         door = true;
-        Debug.Log("Door = true");
         StartCoroutine(DoorHalfSec());
     }
 
@@ -110,7 +108,6 @@ public class Movement : MonoBehaviour
     IEnumerator DashOneSec()
     {
         yield return new WaitForSeconds(1);
-        Debug.Log($"Waited for a second");
         dashSpeed = 1;
         dashing = false;
     }
@@ -119,7 +116,6 @@ public class Movement : MonoBehaviour
     {
         yield return new WaitForSeconds(0.5f);
         door = false;
-        Debug.Log("Door = false");
     }
 
 }

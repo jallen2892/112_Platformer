@@ -19,7 +19,6 @@ public class MainMenuEvents : MonoBehaviour//https://www.youtube.com/watch?v=_jt
 
     private void OnPlayGameClick(ClickEvent evt)
     {
-        Debug.Log("Started game");
         SceneManager.LoadScene("MainScene");
     }
 

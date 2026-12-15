@@ -33,7 +33,6 @@ public class Enemy_Health : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             enemy_health = enemy_health - 15;
-            Debug.Log($"{enemy_health} is enemy health");
         }
     }
 
@@ -49,7 +48,6 @@ public class Enemy_Health : MonoBehaviour
             else
                 Debug.LogError("Player has no health component.");
 
-            Debug.Log($"{health?.CurrentHealth} is the player health");
 
         }
 
@@ -59,7 +57,6 @@ public class Enemy_Health : MonoBehaviour
     IEnumerator HalfSec()
     {
         yield return new WaitForSeconds(0.5f);
-        Debug.Log($"Waited for half a second");
         triggered = false;
     }
 

@@ -24,7 +24,6 @@ public class Health : MonoBehaviour
         ui = FindAnyObjectByType<HealthBar>();
         ui.SetMaxHealth(maxHealth);
         ui.SetHealth(health);
-        Debug.Log($"Max health has been attempted to be set{maxHealth}");
     }
 
     // Update is called once per frame
@@ -32,14 +31,12 @@ public class Health : MonoBehaviour
     {
         if (health <= 0)
         {
-            Debug.Log("Dead");
             health = maxHealth;
             SceneManager.LoadScene("MainScene");
         }
         if (health > maxHealth)
         {
             health = maxHealth;
-            Debug.Log("Cheater");
         }
     }
 
@@ -54,7 +51,7 @@ public class Health : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Ball") && triggered == false)
+        if ((other.gameObject.CompareTag("Ball Start") && triggered == false) || (other.gameObject.CompareTag("Ball Middle") && triggered == false))
         {
             triggered = true;
 
@@ -64,15 +61,12 @@ public class Health : MonoBehaviour
 
             Damage(30);
 
-            Debug.Log("This: " + gameObject.name + ", Other: " + other.name +", Health: " + health);
-
             StartCoroutine(OneSec());
         }
 
         if (other.gameObject.CompareTag("OutOfWorld"))
         {
-            health = 0;
-            ui.SetHealth((float)health);
+            Damage(health);
         }
 
 
@@ -81,7 +75,6 @@ public class Health : MonoBehaviour
     IEnumerator OneSec()
     {
         yield return new WaitForSeconds(1);
-        Debug.Log("Waited");
         triggered = false;
     }
 }

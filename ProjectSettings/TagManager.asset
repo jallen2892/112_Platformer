@@ -5,8 +5,9 @@ TagManager:
   serializedVersion: 3
   tags:
   - OutOfWorld
-  - Ball
   - Door
+  - Ball Start
+  - Ball Middle
   layers:
   - Default
   - TransparentFX
