@@ -10,7 +10,7 @@ public class Door_Interaction : MonoBehaviour
 
     bool state;
 
-    Random_Balls start;
+   
 
 
 
@@ -19,7 +19,7 @@ public class Door_Interaction : MonoBehaviour
     void Start()
     {
         condition = FindAnyObjectByType<Movement>();
-        start = FindAnyObjectByType<Random_Balls>();
+        
     }
 
     // Update is called once per frame
