@@ -13,12 +13,12 @@ public class HealthBar : MonoBehaviour
     private RectTransform healthBar;
 
 
-    public void SetMaxHealth(float maxHealth)
+    public void SetMaxHealth(float maxHealth)//Function to set the max health of the bar
     {
         max_health = maxHealth;
     }
 
-    public void SetHealth(float updatedhealth)
+    public void SetHealth(float updatedhealth)//Function to update the health so the health bar stays accurate
     {
         health = updatedhealth;
 

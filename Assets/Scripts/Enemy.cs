@@ -1,6 +1,6 @@
 using UnityEngine;
 using System.Collections;
-using UnityEditor.EventSystems;
+
 
 public class Enemy_Health : MonoBehaviour
 {
@@ -13,6 +13,7 @@ public class Enemy_Health : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //Assigning variables 
         enemy_health = 30f;
         enemy_damage = 5f;
         triggered = false;
@@ -21,7 +22,7 @@ public class Enemy_Health : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        //Checks if the enemy should be dead and deletes if true
         if (enemy_health <= 0)
         {
             gameObject.SetActive(false);
@@ -30,6 +31,7 @@ public class Enemy_Health : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        //Damages enemy on collision with player
         if (other.gameObject.CompareTag("Player"))
         {
             enemy_health = enemy_health - 15;
@@ -38,6 +40,7 @@ public class Enemy_Health : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
+        //Deals damage to the player when colliding with enemy and gives a 1/2 second wait between damaging
         if (other.gameObject.CompareTag("Player") && triggered == false)
         {
             triggered = true;
@@ -56,6 +59,7 @@ public class Enemy_Health : MonoBehaviour
 
     IEnumerator HalfSec()
     {
+        //1/2 second delay
         yield return new WaitForSeconds(0.5f);
         triggered = false;
     }

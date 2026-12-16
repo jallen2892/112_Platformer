@@ -12,12 +12,12 @@ public class StaminaBar : MonoBehaviour
     private RectTransform staminaBar;
 
 
-    public void SetTotalStamina(int totalStamina)
+    public void SetTotalStamina(int totalStamina)//Function to set the max stamina of the bar
     {
         total_stamina = totalStamina;
     }
 
-    public void SetStamina(float updatedStamina)
+    public void SetStamina(float updatedStamina)//Function to update the stamina so the stamina bar stays accurate
     {
         stamina = updatedStamina;
 
